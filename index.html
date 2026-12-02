@@ -173,7 +173,7 @@ nav a:hover{font-family:var(--serif);font-style:italic}
   gap:10px;align-content:start;pointer-events:none;
 }
 .wall img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px}
-.wall.dim{filter:grayscale(1) brightness(.36);opacity:.92;z-index:0}
+.wall.dim{filter:grayscale(1) brightness(.34);opacity:.92;z-index:0}
 
 /* Spotlight: Active on both desktop and mobile */
 .spot{
@@ -190,13 +190,13 @@ nav a:hover{font-family:var(--serif);font-style:italic}
 .spot .wall.lit{
   display:grid;inset:auto;left:0;top:0;right:auto;bottom:auto;
   -webkit-mask-image:none;mask-image:none;will-change:transform;
-  filter:saturate(1.3) brightness(1.1);
+  filter:saturate(1.25) brightness(.9);
   -webkit-backface-visibility:hidden;backface-visibility:hidden;
 }
 
 #hero::after{
-  content:"";position:absolute;inset:0;z-index:1;
-  background:radial-gradient(ellipse 65% 55% at 50% 50%,rgba(17,17,17,.72),transparent 85%),linear-gradient(transparent 65%,rgba(17,17,17,.92));
+  content:"";position:absolute;inset:0;z-index:2;
+  background:radial-gradient(ellipse 88% 47% at 50% 53%,rgba(10,10,10,.9),rgba(10,10,10,.68) 58%,rgba(10,10,10,.22) 88%,transparent 100%),linear-gradient(transparent 70%,rgba(10,10,10,.9));
   pointer-events:none;
 }
 .hc{
@@ -209,6 +209,7 @@ nav a:hover{font-family:var(--serif);font-style:italic}
   font-size:clamp(0.95rem,2.2vw,1.35rem);margin-bottom:8px;
 }
 .greet b{font-weight:800}
+.greet,.sub{text-shadow:0 2px 14px rgba(0,0,0,.8),0 0 3px rgba(0,0,0,.6)}
 .hh{
   font-size:clamp(3.1rem,12.8vw,12.5rem);line-height:.86;
   letter-spacing:-.05em;font-weight:800;text-transform:uppercase;
@@ -228,7 +229,7 @@ body.ready .hh .w>span{transform:none}
 body.ready .script{clip-path:inset(-25% -5% -25% 0)}
 .sub{
   margin-top:20px;font-size:clamp(0.95rem,2.2vw,1.4rem);font-weight:600;
-  letter-spacing:-.01em;max-width:660px;line-height:1.55;
+  letter-spacing:-.01em;max-width:780px;line-height:1.55;text-wrap:balance;
 }
 .pill{
   display:inline-flex;align-items:center;gap:7px;
@@ -953,7 +954,7 @@ footer a:hover{color:var(--ink)}
   <div class="hc">
     <p class="greet fu" style="--d:1">👋 Hey, I'm</p>
     <h1 class="hh"><span class="w"><span style="--d:1">Dharani</span></span><span class="w"><span style="--d:2">Jayan</span></span><span class="script">Freelance Designer</span></h1>
-    <p class="sub fu" style="--d:7">Crafting brands &amp; digital products @ <span class="pill"><i>I</i>Iaaxin Tech Labs</span><span class="pill"><i>B</i>Bizhunch</span></p>
+    <p class="sub fu" style="--d:7">I design the look, the feel and the story behind every brand.</p>
     <div class="cta fu" style="--d:8">
       <a class="btn" href="#work">Open the folders ↓</a>
       <a class="btn o" href="DHARANI JAYAN RESUME.pdf" target="_blank" rel="noopener">CV</a>
@@ -1045,8 +1046,7 @@ footer a:hover{color:var(--ink)}
   <h2>Designer with<br>an <em>engineer's</em> mind.</h2>
   <div class="about">
     <div class="about-text">
-      <p>I'm a B.Tech Information Technology graduate who fell for design. That mix means I care about how a brand looks <em>and</em> how it works — across print, social and screen.</p>
-      <p>Right now I'm shaping brand and UI/UX work with Iaaxin Tech Labs, and working as a freelance videographer and designer for Bizhunch.</p>
+      <p><strong>Engineer by degree, designer by obsession.</strong> I studied Information Technology, but I kept finding myself pulled towards logos, posters and the stories brands tell. Now I build identities with attitude, poster art with drama, and interfaces that feel as good as they look. Along the way, I ran the Elevator Club at VCET as president, where I learned that great ideas only matter when you make them happen.</p>
       <div class="stats">
         <div><b>25+</b><span class="label">Poster designs</span></div>
         <div><b>4</b><span class="label">Brand identities</span></div>
@@ -1058,7 +1058,7 @@ footer a:hover{color:var(--ink)}
     </div>
     <div class="about-visual">
       <div class="pfw">
-        <div class="pf"><img src="dj.jpg" alt="Dharani Jayan"></div>
+        <div class="pf"><img src="dj.png" alt="Dharani Jayan"></div>
         <div class="pfb">
           <svg viewBox="0 0 116 116">
             <defs><path id="pc" d="M58,58 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
@@ -1081,22 +1081,6 @@ footer a:hover{color:var(--ink)}
     <article class="xi live" style="--rt:-1.4deg">
       <div class="pillx">Jul '26 — <b>Present</b></div><div class="dr"><span class="dot"></span></div><div class="stem"></div>
       <div class="cardx">
-        <div class="ch"><div class="cl">I</div><div class="ct"><b>Iaaxin Tech Labs India Pvt Ltd</b><span>Freelance</span></div></div>
-        <ul class="roles">
-          <li class="role rcur"><b>Freelance Designer</b><span>Oct '26 — <i>Present</i></span></li>
-          <li class="role"><b>Associate Brand and UI/UX Designer</b><span>Jul '26 — Oct '26</span></li>
-        </ul>
-        <p class="loc">📍 Karur, Tamil Nadu, India · Remote</p>
-        <ul class="bl">
-          <li>Lead brand identity and UI/UX design work.</li>
-          <li>Collaborate with the core team on design and branding assets.</li>
-        </ul>
-        <div class="sk"><span>User Experience Design (UED)</span><span>Visual Design</span><span class="more">+3 skills</span></div>
-      </div>
-    </article>
-    <article class="xi live" style="--rt:1.2deg">
-      <div class="pillx">Jul '26 — <b>Present</b></div><div class="dr"><span class="dot"></span></div><div class="stem"></div>
-      <div class="cardx">
         <div class="ch"><div class="cl">B</div><div class="ct"><b>BizHunch</b><span>Freelance</span></div></div>
         <ul class="roles solo">
           <li class="role rcur"><b>Freelance Videographer cum Designer</b><span>Jul '26 — <i>Present</i></span></li>
@@ -1107,6 +1091,21 @@ footer a:hover{color:var(--ink)}
           <li>Work independently on client briefs.</li>
         </ul>
         <div class="sk"><span>Social Media</span><span>Graphic Design</span><span class="more">+4 skills</span></div>
+      </div>
+    </article>
+    <article class="xi" style="--rt:1.2deg">
+      <div class="pillx">Jul '26 — Oct '26</div><div class="dr"><span class="dot"></span></div><div class="stem"></div>
+      <div class="cardx">
+        <div class="ch"><div class="cl">I</div><div class="ct"><b>Iaaxin Tech Labs India Pvt Ltd</b><span>Freelance</span></div></div>
+        <ul class="roles solo">
+          <li class="role"><b>Associate Brand and UI/UX Designer</b><span>Jul '26 — Oct '26</span></li>
+        </ul>
+        <p class="loc">📍 Karur, Tamil Nadu, India · Remote</p>
+        <ul class="bl">
+          <li>Led brand identity and UI/UX design work.</li>
+          <li>Collaborated with the core team on design and branding assets.</li>
+        </ul>
+        <div class="sk"><span>User Experience Design (UED)</span><span>Visual Design</span><span class="more">+3 skills</span></div>
       </div>
     </article>
     <article class="xi" style="--rt:1.4deg">
