@@ -1502,7 +1502,7 @@
         }
 
         .c3d-folders .fold .papers img {
-          top: 4%;
+          top: 0;
           aspect-ratio: var(--pr, 4/5);
           box-shadow: 0 10px 26px rgba(17, 17, 17, .22);
         }
@@ -1735,8 +1735,6 @@
           position: relative;
           width: 100%;
           height: 100%;
-          transform-style: preserve-3d;
-          -webkit-transform-style: preserve-3d;
           z-index: 5;
         }
 
@@ -1757,6 +1755,7 @@
           -webkit-backface-visibility: hidden;
           backface-visibility: hidden;
           cursor: pointer;
+          isolation: isolate;
         }
 
         .c3d-slide img {
@@ -4265,8 +4264,10 @@ let closeCarouselFolder=null;
   function layoutSlides(){
     const n=slideEls.length;if(!n)return;
     const half=n/2;
-    const isMobile=(stage.clientWidth||900)<600;
-    const spread=isMobile?0.88:1.0;
+    const sw=stage.clientWidth||window.innerWidth||900;
+    const isMobile=sw<600;
+    const spread=isMobile?0.96:1.0;
+    const persp=sw<768?720:960;
 
     for(let i=0;i<n;i++){
       let d=((i-pos)%n+n)%n;
@@ -4278,10 +4279,11 @@ let closeCarouselFolder=null;
       const x=sign*k.x*slideW*spread;
       const z=k.z*slideW;
       const rot=-sign*k.rot;
+      // Strict painter's order so opacity/filter never causes 3D Z-fighting
       const zIdx=Math.round(100-absD*20+(k.z>0?18:0));
 
       const el=slideEls[i];
-      el.style.transform=`translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg)`;
+      el.style.transform=`perspective(${persp}px) translate3d(${x.toFixed(1)}px,0,${z.toFixed(1)}px) rotateY(${rot.toFixed(2)}deg)`;
       el.style.opacity=k.op.toFixed(3);
       el.style.filter=`brightness(${k.br.toFixed(2)})`;
       el.style.zIndex=String(zIdx);
@@ -4308,6 +4310,15 @@ let closeCarouselFolder=null;
     } else {
       pos=targetPos;
     }
+
+    // Keep float coordinates bounded when idle so precision stays crisp indefinitely
+    const n=slides.length;
+    if(!isDragging&&n>0&&Math.abs(pos)>n*10){
+      const shift=Math.trunc(pos/n)*n;
+      pos-=shift;
+      targetPos-=shift;
+    }
+
     layoutSlides();
 
     if(Math.abs(targetPos-pos)>0.0008||(!isDragging&&!isHovered&&!reducedMotion())){
@@ -4381,7 +4392,9 @@ let closeCarouselFolder=null;
         if(Math.abs(d)<=0.9){
           openSlideLB(i);
         } else {
-          targetPos=i+0.5;
+          let step=((i+0.5-targetPos)%n+n)%n;
+          if(step>n/2) step-=n;
+          targetPos+=step;
           lastInteract=performance.now();
           updateUI();
           kick();
@@ -4398,6 +4411,11 @@ let closeCarouselFolder=null;
     // Start at 0.5 so Slide 01 & Slide 02 open side-by-side at the V-spine in reading order
     pos=0.5;
     targetPos=0.5;
+    isHovered=false;
+    isDragging=false;
+    dragMoved=false;
+    dragLock='';
+    stage.classList.remove('dragging');
     lastInteract=performance.now();
     renderTabs();
     calcSize();
@@ -4411,6 +4429,8 @@ let closeCarouselFolder=null;
     if(foldHint) foldHint.style.opacity='0';
     panelEl.classList.add('on');
     panelOpen=true;
+    // Reset inView immediately (IntersectionObserver reported false while panel was display:none)
+    inView=true;
     loadDeck(idx);
     // Re-measure on next frame after panel becomes visible
     requestAnimationFrame(()=>{
@@ -4423,6 +4443,12 @@ let closeCarouselFolder=null;
 
   closeCarouselFolder=(shouldScroll=true)=>{
     panelOpen=false;
+    isHovered=false;
+    isDragging=false;
+    dragMoved=false;
+    dragLock='';
+    stage.classList.remove('dragging');
+    lastFrame=0;
     panelEl.classList.remove('on');
     foldersEl.style.display='';
     if(foldHint) foldHint.style.opacity='';
@@ -4450,8 +4476,8 @@ let closeCarouselFolder=null;
     updateUI();
     kick();
   });
-  window.addEventListener('pointerup',e=>{
-    if(!isDragging||e.pointerType!=='mouse')return;
+  const cancelMouseDrag=()=>{
+    if(!isDragging)return;
     isDragging=false;
     stage.classList.remove('dragging');
     if(dragMoved){
@@ -4461,7 +4487,9 @@ let closeCarouselFolder=null;
     lastInteract=performance.now();
     kick();
     setTimeout(()=>{dragMoved=false},40);
-  });
+  };
+  window.addEventListener('pointerup',e=>{if(e.pointerType==='mouse')cancelMouseDrag()});
+  window.addEventListener('pointercancel',e=>{if(e.pointerType==='mouse')cancelMouseDrag()});
 
   // Touch swipe (mobile — unlocks vertical page scroll cleanly)
   stage.addEventListener('touchstart',e=>{
@@ -4488,7 +4516,7 @@ let closeCarouselFolder=null;
       kick();
     }
   },{passive:true});
-  stage.addEventListener('touchend',()=>{
+  const endTouchDrag=()=>{
     if(!isDragging)return;
     isDragging=false;
     if(dragLock==='x'&&dragMoved){
@@ -4499,7 +4527,9 @@ let closeCarouselFolder=null;
     lastInteract=performance.now();
     kick();
     setTimeout(()=>{dragMoved=false},60);
-  },{passive:true});
+  };
+  stage.addEventListener('touchend',endTouchDrag,{passive:true});
+  stage.addEventListener('touchcancel',endTouchDrag,{passive:true});
 
   stage.addEventListener('pointerover',e=>{if(e.pointerType==='mouse'){isHovered=!!e.target.closest('.c3d-slide,button');if(!isHovered)kick()}});
   stage.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){isHovered=false;kick()}});
