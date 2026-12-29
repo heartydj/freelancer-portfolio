@@ -91,6 +91,13 @@
       text-transform: uppercase;
       color: var(--mute);
       font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .fold-hint,
+    .c3d-fold-hint,
+    .stats .label {
+      margin-bottom: 0;
     }
 
     h2 {
@@ -106,7 +113,7 @@
     }
 
     section {
-      padding: clamp(54px, 9vw, 140px) 0;
+      padding: clamp(56px, 7.5vw, 112px) 0;
       scroll-margin-top: 68px
     }
 
@@ -1485,8 +1492,9 @@
 
     .c3d-folders {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 320px));
-      gap: clamp(20px, 3vw, 40px);
+      grid-template-columns: repeat(auto-fit, minmax(260px, 340px));
+      justify-content: center;
+      gap: clamp(24px, 4vw, 52px);
       padding-top: 40px;
     }
 
@@ -1989,16 +1997,16 @@
 
     /* brands */
     .brand-list {
-      margin-top: 44px;
+      margin-top: clamp(32px, 4.5vw, 48px);
       border-top: 1px solid var(--ink)
     }
 
     .row {
       display: grid;
-      grid-template-columns: 50px 1fr 40px;
+      grid-template-columns: 44px 1fr 36px;
       gap: 20px;
       align-items: center;
-      padding: 32px 10px;
+      padding: clamp(22px, 2.8vw, 30px) 12px;
       border-bottom: 1px solid var(--ink);
       transition: background .25s, padding .25s;
       touch-action: manipulation;
@@ -2099,11 +2107,16 @@
     }
 
     /* about */
+    #about {
+      padding-top: clamp(36px, 4.5vw, 64px);
+    }
+
     .about {
       display: grid;
       grid-template-columns: 1.2fr 1fr;
-      gap: clamp(30px, 6vw, 90px);
-      margin-top: 50px
+      gap: clamp(32px, 6vw, 88px);
+      margin-top: clamp(36px, 4.5vw, 52px);
+      align-items: center;
     }
 
     .about>* {
@@ -2175,8 +2188,9 @@
 
     .pfw {
       position: relative;
-      margin: 0 auto 38px;
-      max-width: 440px
+      margin: 0 auto;
+      max-width: 420px;
+      width: 100%;
     }
 
     .pf {
@@ -2334,9 +2348,10 @@
       position: relative;
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
       gap: var(--g);
-      margin-top: 54px;
-      padding: 24px 0 60px;
+      margin-top: clamp(36px, 4.5vw, 52px);
+      padding: 20px 0 40px;
       opacity: 0;
       transform: translateY(36px);
       transition: opacity .9s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
@@ -2448,9 +2463,11 @@
     .cardx {
       flex: 1;
       width: 100%;
+      display: flex;
+      flex-direction: column;
       background: #fff;
       border-radius: 18px;
-      padding: 20px 20px 22px;
+      padding: 24px 22px 22px;
       box-shadow: 0 14px 40px rgba(60, 40, 10, .08);
       border: 1px solid #eee8dc;
       transform: rotate(var(--rt)) scale(.97);
@@ -2473,8 +2490,9 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      min-height: 58px;
       padding-bottom: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
       border-bottom: 1px solid #eee8dc
     }
 
@@ -2554,7 +2572,9 @@
     }
 
     .role span {
-      font-size: .84rem;
+      display: block;
+      margin-top: 4px;
+      font-size: .82rem;
       color: var(--mute)
     }
 
@@ -2565,7 +2585,8 @@
     }
 
     .loc {
-      font-size: .84rem;
+      font-size: .82rem;
+      line-height: 1.4;
       color: var(--mute);
       margin: 2px 0 0
     }
@@ -2578,16 +2599,20 @@
     }
 
     .cardx ul.bl {
-      margin: 12px 0 0 16px;
+      margin: 14px 0 0 18px;
       padding: 0;
       list-style: disc
     }
 
     .cardx ul.bl li {
-      margin: 0 0 5px;
-      font-size: .84rem;
-      line-height: 1.45;
-      color: #6a675f
+      margin: 0 0 8px;
+      font-size: .85rem;
+      line-height: 1.5;
+      color: #5c5952
+    }
+
+    .cardx ul.bl li:last-child {
+      margin-bottom: 0;
     }
 
     .cardx ul.bl li::marker {
@@ -2598,7 +2623,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 14px
+      margin-top: auto;
+      padding-top: 18px;
     }
 
     .sk span {
@@ -2720,8 +2746,15 @@
     .edu {
       display: grid;
       grid-template-columns: 1fr 1.25fr;
-      gap: clamp(28px, 5vw, 80px);
-      margin-top: 46px
+      gap: clamp(28px, 5vw, 72px);
+      margin-top: clamp(32px, 4vw, 48px);
+      align-items: start;
+    }
+
+    .edu>div {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
     }
 
     .sub2 {
@@ -2741,6 +2774,11 @@
       margin-bottom: 16px;
       background: rgba(255, 255, 255, .35);
       transition: background .25s, color .25s, transform .25s;
+    }
+
+    .ecard:last-child,
+    .vcard:last-child {
+      margin-bottom: 0;
     }
 
     .ecard small,
@@ -2832,7 +2870,9 @@
     }
 
     .svc div {
-      padding: 30px 24px 38px;
+      display: flex;
+      flex-direction: column;
+      padding: 30px 24px 34px;
       border-right: 1px solid var(--ink);
       transition: background .25s,
         color .25s;
@@ -2921,7 +2961,7 @@
       font-size: clamp(1.3rem, 5.6vw, 4.8rem);
       font-weight: 800;
       letter-spacing: -.04em;
-      margin: 36px 0 24px;
+      margin: clamp(22px, 3vw, 32px) 0 clamp(14px, 2vw, 20px);
       word-break: break-word;
       overflow-wrap: anywhere;
       transition: color .25s;
@@ -2939,7 +2979,7 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin: 28px 0 60px;
+      margin: 20px 0 clamp(40px, 6vw, 64px);
     }
 
     footer {
@@ -3636,7 +3676,7 @@
     </div>
   </section>
 
-  <section id="about" style="padding-top:0">
+  <section id="about">
     <div class="wrap">
 
       <p class="label">04 — About</p>
@@ -3650,7 +3690,7 @@
             ran the Elevator Club at VCET as president, where I learned that great ideas only matter when you make
             them happen.</p>
           <div class="stats">
-            <div><b>25+</b><span class="label">Poster designs</span></div>
+            <div><b>28+</b><span class="label">Poster designs</span></div>
             <div><b>4</b><span class="label">Brand identities</span></div>
             <div><b>3</b><span class="label">Companies</span></div>
           </div>
@@ -3689,23 +3729,22 @@
         <p class="subx">From brand identities to UI/UX — three companies in one year, and counting.</p>
       </div>
       <div class="jr">
-        <article class="xi live" style="--rt:-1.4deg">
-          <div class="pillx">Jul '26 — <b>Present</b></div>
+        <article class="xi" style="--rt:-1.4deg">
+          <div class="pillx">Jul '26 — Dec '26</div>
           <div class="dr"><span class="dot"></span></div>
           <div class="stem"></div>
           <div class="cardx">
             <div class="ch">
               <div class="cl">B</div>
-              <div class="ct"><b>BizHunch</b><span>Freelance</span></div>
+              <div class="ct"><b>BizHunch Digi Marketing</b><span>Freelance</span></div>
             </div>
             <ul class="roles solo">
-              <li class="role rcur"><b>Freelance Videographer cum Designer</b><span>Jul '26 — <i>Present</i></span>
-              </li>
+              <li class="role"><b>Freelance Designer &amp; Reel Production Coordinator</b><span>Jul 2026 – Dec 2026</span></li>
             </ul>
             <p class="loc">📍 Chennai, Tamil Nadu, India · Remote</p>
             <ul class="bl">
-              <li>Brand identity, social media creatives and marketing visuals.</li>
-              <li>Work independently on client briefs.</li>
+              <li>Designed social media posters, carousel posts, and digital marketing creatives for 4–5 client brands, applying brand guidelines, visual hierarchy, and consistent visual communication.</li>
+              <li>Coordinated end-to-end production of 15+ social media reels, managing creative briefs, content planning, production timelines, and cross-functional team communication.</li>
             </ul>
             <div class="sk"><span>Social Media</span><span>Graphic Design</span><span class="more">+4 skills</span>
             </div>
@@ -3718,15 +3757,15 @@
           <div class="cardx">
             <div class="ch">
               <div class="cl">I</div>
-              <div class="ct"><b>Iaaxin Tech Labs India Pvt Ltd</b><span>Freelance</span></div>
+              <div class="ct"><b>Iaaxin Tech Labs India Pvt. Ltd.</b><span>Contract</span></div>
             </div>
             <ul class="roles solo">
-              <li class="role"><b>Associate Brand and UI/UX Designer</b><span>Jul '26 — Oct '26</span></li>
+              <li class="role"><b>Associate Brand &amp; UI/UX Designer</b><span>Jul 2026 – Oct 2026</span></li>
             </ul>
             <p class="loc">📍 Karur, Tamil Nadu, India · Remote</p>
             <ul class="bl">
-              <li>Led brand identity and UI/UX design work.</li>
-              <li>Collaborated with the core team on design and branding assets.</li>
+              <li>Designed 15+ product icons and brand assets for SaaS products, applying visual consistency, colour systems, and brand guidelines across digital applications.</li>
+              <li>Designed 5+ landing-page screens and conducted UX audits, evaluating usability, visual hierarchy, and interface consistency while developing user flows and UI layouts in Figma.</li>
             </ul>
             <div class="sk"><span>User Experience Design (UED)</span><span>Visual Design</span><span class="more">+3
                 skills</span></div>
@@ -3873,9 +3912,10 @@
       ["458.jpg", "458 Italia", "Auto"], ["dis_face.jpg", "Beyond the Glitch", "Concept"],
       ["cr7.jpg", "CR7", "Sports"], ["camaro.jpg", "Camaro", "Auto"],
       ["ferrari.jpg", "LaFerrari", "Auto"], ["apple.jpg", "Pure Sound", "Product"],
-      ["marshall.jpg", "Marshall", "Product"], ["john_1.jpg", "The King in the North", "Series"],
-      ["at.jpg", "Aemond Targaryen", "Series"], ["dt.jpg", "Daemon Targaryen", "Series"],
-      ["john_2.jpg", "Kill the Boy", "Series"], ["pm.jpg", "Paolo Maldini", "Sports"],
+      ["marshall.jpg", "Marshall", "Product"], ["nike-metro.jpg", "Nike Air Max Metro", "Product"], ["rdj.jpg", "Robert Downey Jr.", "Cini"],
+      ["stay-with-me.jpg", "Stay With Me", "Cini"], ["john_1.jpg", "The King in the North", "Cini"],
+      ["at.jpg", "Aemond Targaryen", "Cini"], ["dt.jpg", "Daemon Targaryen", "Cini"],
+      ["john_2.jpg", "Kill the Boy", "Cini"], ["pm.jpg", "Paolo Maldini", "Sports"],
       ["blade.jpg", "The White Ronin", "Concept"], ["lh44.jpg", "LH44", "Sports"],
       ["bmw-m4.jpg", "BMW M4", "Auto"], ["vini.jpg", "Vinicius Jr.", "Sports"],
       ["lamborghini.jpg", "Lamborghini", "Auto"], ["gt3-rs.jpg", "Porsche GT3 RS", "Auto"],
@@ -3888,7 +3928,7 @@
     const folderDefs = [
       ["Auto", "#ff4b2b", "Cars & motorsport"],
       ["Sports", "#f1ede4", "Athletes & legends"],
-      ["Series", "#d6b25e", "Fantasy & TV"],
+      ["Cini", "#d6b25e", "Cinema & series"],
       ["Product", "#cfd6dc", "Product visuals"],
       ["Concept", "#3fc7d8", "Concept & portrait"]
     ];
